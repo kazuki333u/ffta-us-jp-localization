@@ -11,7 +11,7 @@ US版が独自に持つ追加ミッション・システム改善・バグ修正
 
 案内ページ: <https://kazuki333u.github.io/ffta-us-jp-localization/>
 
-> **Public Beta 10**
+> **Public Beta 11**
 > 現在は公開ベータです。正式版 (1.0) ではありません。
 > 既知の問題は [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) を必ずお読みください。
 
@@ -83,7 +83,7 @@ python build.py --identify FFTA_US_JP.gba
 ```
 
 完成したROMは必ず SHA-256
-`0A3C9C5A07D458A84163D0EA3816273A343D15126328E7653B9E5B1C1177D47D` になります。
+`B72F7EA1CDF8D1454108D7EA0A88EA3C1650E3E0E3026AA0F0D36AEA1DE03104` になります。
 一致しない場合、`build.py` は**出力を書かずに停止**します。
 生成されたROMは**あなたのローカル環境にのみ**作られます。
 
@@ -161,7 +161,7 @@ python build.py --us FFTA_US.gba --jp FFTA_JP.gba --output FFTA_US_JP.gba
 ```
 
 Both inputs are gated on exact SHA-256 and the output is verified against the
-pinned hash before it is written. This is **Public Beta 10**, not 1.0 — see
+pinned hash before it is written. This is **Public Beta 11**, not 1.0 — see
 [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md). Code is GPL-3.0
 ([`NOTICE.md`](NOTICE.md)). Final Fantasy Tactics Advance is the property of
 Square Enix; this project is not affiliated with Square Enix.

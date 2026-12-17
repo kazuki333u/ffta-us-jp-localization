@@ -23,8 +23,8 @@ body:
     attributes:
       label: バージョン
       description: どのビルドで発生しましたか
-      placeholder: "Public Beta 10"
-      value: "Public Beta 10"
+      placeholder: "Public Beta 11"
+      value: "Public Beta 11"
     validations:
       required: true
 
@@ -35,7 +35,7 @@ body:
       description: |
         `python build.py --identify <出力したROM>` の SHA-256 行を貼ってください。
         分からない場合は空欄で構いません。
-      placeholder: "0A3C9C5A07D458A84163D0EA3816273A343D15126328E7653B9E5B1C1177D47D"
+      placeholder: "B72F7EA1CDF8D1454108D7EA0A88EA3C1650E3E0E3026AA0F0D36AEA1DE03104"
     validations:
       required: false
 

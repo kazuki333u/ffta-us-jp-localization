@@ -2,7 +2,7 @@
  "_public_note": "Public build manifest. Verbatim retail source strings are stored as SHA-256 digests (fields ending in _sha256); the builder recomputes them from the user's own ROM. Japanese text in this file is written by this project.",
  "_note": "Editorial localization of the third class 5 batch: the 164 US-only fx_text entries that have no JP original anywhere. Consumed and revalidated on every build by ffta_jp_us_only_fx_text.py. Markup: {HEX} is a CTR_FUNC operand, {EOS} is a CTR_EOS separator, every other character is text. [ and ] are literal characters, which is why controls use braces.",
  "milestone": "US-only fx_text editorial localization",
- "baseline_production_sha256": "307B3064B9F5366375BCAB0782DCEE4719C54B2F463419CCA8C278CE4E28E228",
+ "baseline_production_sha256": "ADDD5B352A34DD1A703CF208937FA8D9E98F0B16969DD02D600051B11B09901E",
  "count": 164,
  "translated_count": 164,
  "no_change_required_count": 0,

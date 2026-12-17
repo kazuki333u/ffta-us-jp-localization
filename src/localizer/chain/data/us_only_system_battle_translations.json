@@ -159,9 +159,9 @@
    "us_index": 75,
    "us_logical_path": "words:system/75",
    "original_english_sha256": "315ab696b1fb7e4ea590db758b6e2628eb5b2af45b13ba57820c30cf4b5d2f9b",
-   "japanese": "をマスター!",
+   "japanese": "がアビリティをマスター!",
    "status": "TRANSLATED_REVIEWED",
-   "note": "suffix appended after an ability name; マスター attested s_text/8"
+   "note": "US 0x49270..0x492FE draws line 1 = unit name + the separator named by the literal US 0x49340 (pointed at an empty string by this layer) + this word, and line 2 = ability name + the US 0x3917FD string (emptied by this layer); the words are JP's own banner words:system/41 アビリティをマスター! (JP 0x43DFC) with the subject particle が, so the line reads <name>がアビリティをマスター! / <ability> (2026-12-18 user report and request). Names of up to 7 characters fit the 192-px line; an 8-character name clips the !, and its 11-px glyphs clip the end of ー"
   },
   {
    "family": "words:system",

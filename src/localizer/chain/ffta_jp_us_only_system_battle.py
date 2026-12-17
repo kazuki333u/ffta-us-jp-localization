@@ -73,9 +73,27 @@ BASELINE = "7E83758AA450121C9D2A898EF7168E13EF48B29E08D23172BC346EDAAE45CDDC"
 # Terminal artifact of the production chain after this layer.  This module is
 # now the last layer, so its output IS the canonical production ROM and this is
 # the single canonical final-SHA authority.
-EXPECTED_PRODUCTION = "307B3064B9F5366375BCAB0782DCEE4719C54B2F463419CCA8C278CE4E28E228"
+EXPECTED_PRODUCTION = "ADDD5B352A34DD1A703CF208937FA8D9E98F0B16969DD02D600051B11B09901E"
 
 PAGES_ROOT_FIELD = 0x237F4        # US pages:battle root pointer field
+# The ability-mastered message (US 0x49270..0x492FE) draws line 1 as
+# unit name + " " (US 0x3917FA) + words:system/75, and line 2 as ability name +
+# the string at US 0x3917FD, which is "." (0x80E4) and named by the single
+# literal word at US 0x4934C.  A Japanese label carries no full stop, so the
+# string is cut to empty by its first byte (2026-12-18 user report).
+MASTERED_SUFFIX = 0x3917FD
+MASTERED_SUFFIX_LITERAL = 0x4934C
+MASTERED_SUFFIX_PRISTINE = bytes.fromhex("80E400")
+# Line 1's separator is the shared " " string at US 0x3917FA (also named by
+# US 0x3DF3C / 0x4A35C / 0x4A484, so the string itself stays).  This message
+# loads it once (ldr r4 at US 0x4926E from the literal word US 0x49340) and the
+# second use of r4 builds a scratch string that US 0x492EA overwrites.  The
+# literal is pointed at the string's own terminator (US 0x3917FC, an empty
+# string), so words:system/75 can open with the particle: <name>がアビリティを
+# マスター! (2026-12-18 user request).
+MASTERED_SEPARATOR_LITERAL = 0x49340
+MASTERED_SEPARATOR_PRISTINE = 0x3917FA
+MASTERED_SEPARATOR_EMPTY = 0x3917FC
 PAGES_TSIZE = 401                 # 390 JP-matched + 11 US-only insertions
 WORDS_FAMILIES = ("system", "ico", "battle", "refer", "rumor")
 CTR_TERMINATOR = 0x42
@@ -439,6 +457,21 @@ def build():
         "localized_entries_replaced": len(replacements),
         "preserved_entries": leaf.tsize - len(replacements)}
 
+    # -- ability-mastered line 2: drop the US full stop ----------------------
+    if int.from_bytes(raw[MASTERED_SUFFIX_LITERAL:MASTERED_SUFFIX_LITERAL + 4],
+                      "little") != ROM + MASTERED_SUFFIX:
+        raise RuntimeError("SYSBAT_MASTERED_SUFFIX_LITERAL_DRIFT")
+    if raw[MASTERED_SUFFIX:MASTERED_SUFFIX + 3] != MASTERED_SUFFIX_PRISTINE:
+        raise RuntimeError("SYSBAT_MASTERED_SUFFIX_DRIFT")
+    raw[MASTERED_SUFFIX] = 0
+    if int.from_bytes(raw[MASTERED_SEPARATOR_LITERAL:MASTERED_SEPARATOR_LITERAL + 4],
+                      "little") != ROM + MASTERED_SEPARATOR_PRISTINE:
+        raise RuntimeError("SYSBAT_MASTERED_SEPARATOR_LITERAL_DRIFT")
+    if raw[MASTERED_SEPARATOR_PRISTINE:MASTERED_SEPARATOR_EMPTY + 1] != bytes.fromhex("407300"):
+        raise RuntimeError("SYSBAT_MASTERED_SEPARATOR_DRIFT")
+    raw[MASTERED_SEPARATOR_LITERAL:MASTERED_SEPARATOR_LITERAL + 4] = \
+        (ROM + MASTERED_SEPARATOR_EMPTY).to_bytes(4, "little")
+
     if len(raw) != len(base):
         raise RuntimeError("SYSBAT_ROM_SIZE_CHANGED")
     if not (stext.TAIL_START <= block_start
@@ -636,6 +669,8 @@ def validate(product, base, meta, alloc, records, rows, unchanged, leaf_record,
                  for r in records if r["route"] == "WORDS_DIRECT_REPOINT"]
     permitted.append((PAGES_ROOT_FIELD, PAGES_ROOT_FIELD + 4))
     permitted.append((block_start, block_end))
+    permitted.append((MASTERED_SUFFIX, MASTERED_SUFFIX + 1))
+    permitted.append((MASTERED_SEPARATOR_LITERAL, MASTERED_SEPARATOR_LITERAL + 4))
     permitted.sort()
     merged = []
     for lo, hi in permitted:
@@ -651,13 +686,27 @@ def validate(product, base, meta, alloc, records, rows, unchanged, leaf_record,
     fields = {int(r["root_pointer_field_us_rom"], 16)
               for r in records if r["route"] == "WORDS_DIRECT_REPOINT"}
     fields.add(PAGES_ROOT_FIELD)
+    if product[MASTERED_SUFFIX] != 0 or \
+       product[MASTERED_SUFFIX + 1:MASTERED_SUFFIX + 3] != MASTERED_SUFFIX_PRISTINE[1:]:
+        raise RuntimeError("SYSBAT_MASTERED_SUFFIX_AUDIT_FAILED")
+    if int.from_bytes(product[MASTERED_SEPARATOR_LITERAL:MASTERED_SEPARATOR_LITERAL + 4],
+                      "little") != ROM + MASTERED_SEPARATOR_EMPTY or \
+       product[MASTERED_SEPARATOR_EMPTY] != 0:
+        raise RuntimeError("SYSBAT_MASTERED_SEPARATOR_AUDIT_FAILED")
     code_ranges = [c for c in changed_ranges if c[0] < 0x400000
-                   and not any(f <= c[0] and c[1] <= f + 4 for f in fields)]
+                   and not any(f <= c[0] and c[1] <= f + 4 for f in fields)
+                   and c != (MASTERED_SUFFIX, MASTERED_SUFFIX + 1)
+                   and not (MASTERED_SEPARATOR_LITERAL <= c[0]
+                            and c[1] <= MASTERED_SEPARATOR_LITERAL + 4)]
     if code_ranges:
         raise RuntimeError(f"SYSBAT_CODE_TOUCHED {code_ranges[:4]}")
     audits["binary"] = {
         "result": "PASS", "changed_ranges": len(changed_ranges),
         "root_pointer_fields": len(fields), "relocated_payload_blocks": 2,
+        "string_literal_bytes_changed": 1,
+        "literal_pool_words_changed": 1,
+        "mastered_separator_literal_us_rom": f"0x{MASTERED_SEPARATOR_LITERAL:08X}",
+        "mastered_suffix_us_rom": f"0x{MASTERED_SUFFIX:08X}",
         "new_font_slots": 0, "unexplained_ranges": 0,
         "rom_executable_code_bytes_changed": 0,
         "block": {"start": f"0x{block_start:08X}",

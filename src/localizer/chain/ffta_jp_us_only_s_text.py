@@ -85,12 +85,12 @@ OUTROM2 = ROOT / "rom/build/ffta_us_jp_s_text_scenes_repeat.gba"
 
 # Output of ffta_jp_us_only_fx_text, the previous production layer.  That
 # module's EXPECTED_PRODUCTION is now a private per-layer drift gate.
-BASELINE = "E2E050DE3CB78C2B675CBDC33BED54D251DA6CDB3A9D787A65E0700AABEBE143"
+BASELINE = "2F420F4A54650443D6A52733C2E94B9B01BCA34F377027E33C66F14B0B859F03"
 # Output of this layer.  Superseded as the terminal layer by
 # ffta_jp_us_only_s_text_judge_ezel (which asserts this value as its BASELINE);
 # this constant is now a private per-layer drift gate, never "the production
 # SHA".
-EXPECTED_PRODUCTION = "1ACED254A43F691832C3D2EB5CA3E877B06BBC4DC3BE0B1299B01B2F6C40F741"
+EXPECTED_PRODUCTION = "422AD934FA81A0C36490F71CB7D817E9305A507C426AFF8C6E5BF6F7D7B1652E"
 
 S_TEXT_TABLE_POINTER = 0x009A88
 TARGET_TOPS = (44, 45, 46, 48, 49)

@@ -86,12 +86,12 @@ OUTROM2 = ROOT / "rom/build/ffta_us_jp_fx_text_localized_repeat.gba"
 
 ROM = 0x08000000
 # Output of ffta_jp_us_only_system_battle, the previous production layer.
-BASELINE = "307B3064B9F5366375BCAB0782DCEE4719C54B2F463419CCA8C278CE4E28E228"
+BASELINE = "ADDD5B352A34DD1A703CF208937FA8D9E98F0B16969DD02D600051B11B09901E"
 # Private per-layer drift gate.  This module is no longer the terminal layer --
 # ffta_jp_us_only_s_text.py is the terminal layer and owns EXPECTED_PRODUCTION,
 # the single canonical final-SHA authority.  Never quote the value below as
 # "the production SHA".
-EXPECTED_PRODUCTION = "E2E050DE3CB78C2B675CBDC33BED54D251DA6CDB3A9D787A65E0700AABEBE143"
+EXPECTED_PRODUCTION = "2F420F4A54650443D6A52733C2E94B9B01BCA34F377027E33C66F14B0B859F03"
 
 # Address of the 4-byte pointer that locates the fx_text leaf-pointer table,
 # as declared by ffta_sect.load_rom_us; and the table itself, whose entry L is

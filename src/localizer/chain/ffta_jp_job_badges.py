@@ -98,10 +98,10 @@ OUTROM2 = ROOT / "rom/build/ffta_us_jp_job_badges_repeat.gba"
 ROM = 0x08000000
 
 # Output of ffta_jp_visual_defects.
-BASELINE = "57A4A8482233B8B583FA39DE9F85B65A01378B78E6B92C774D828371E945BB0E"
+BASELINE = "17C2B9537E2B395EE10B42F23F4EDA610CD357082F0D9DA946F22D21DB4CEB1F"
 # Terminal artifact of the production chain: this layer is now the last one, so
 # its output IS the canonical production ROM.
-EXPECTED_PRODUCTION = "0E468FABB51A54245FA18DFB3569FC4EE9E723AB0E79B7383ACF16013AA4BE78"
+EXPECTED_PRODUCTION = "1B421F923786B22C4867F7068F8895CC748DE2352D2DA7352FB2542B08EDF11B"
 
 # The codec block the A7 loader addresses as ``base + declared_size``:
 # four descriptor bytes plus the back-reference dictionary.  shift is 5 in both

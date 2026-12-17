@@ -209,7 +209,7 @@ python build.py --us FFTA_US.gba --jp FFTA_JP.gba --output FFTA_US_JP.gba
 進行表示 (5段階):
 
 ```
-FFTA US->JP localization -- Public Beta 10
+FFTA US->JP localization -- Public Beta 11
 
 [1/5] verifying your ROMs
       US  OK  43FC8204C6DCEEE58828AEBC7AF0C72EB807E99F35AD641C8BB0A4FA8B6EDC19
@@ -221,8 +221,8 @@ FFTA US->JP localization -- Public Beta 10
       done in 150s   log: ...\.build\build.log
 
 [4/5] verifying the build
-      SHA-256 0A3C9C5A07D458A84163D0EA3816273A343D15126328E7653B9E5B1C1177D47D
-      CRC32   73F5CB61
+      SHA-256 B72F7EA1CDF8D1454108D7EA0A88EA3C1650E3E0E3026AA0F0D36AEA1DE03104
+      CRC32   F99AEF91
 
 [5/5] writing the output
       FFTA_US_JP.gba
@@ -257,8 +257,8 @@ and do not attach ROM files to bug reports.
 `[4/5]` に表示される値が次と一致していれば成功です。
 
 ```
-SHA-256  0A3C9C5A07D458A84163D0EA3816273A343D15126328E7653B9E5B1C1177D47D
-CRC32    73F5CB61
+SHA-256  B72F7EA1CDF8D1454108D7EA0A88EA3C1650E3E0E3026AA0F0D36AEA1DE03104
+CRC32    F99AEF91
 サイズ   16,777,216 バイト
 ```
 
@@ -279,7 +279,7 @@ shasum -a 256 FFTA_US_JP.gba
 ```
 
 `--identify` が
-`-> an already-localized ROM built by this project (Public Beta 10)`
+`-> an already-localized ROM built by this project (Public Beta 11)`
 と表示すれば成功です。
 
 あとはお使いの GBA エミュレータ、またはフラッシュカートで起動してください。
